@@ -23,6 +23,6 @@ public class RoundManager {
     }
     private void result(){
         if(player.getHealth() <= 0) {System.out.println("Defeat");}
-        if(enemy.getHealth() <= 0) {System.out.println("Victory");}
+        else if(enemy.getHealth() <= 0) {System.out.println("Victory");}
     }
 }
