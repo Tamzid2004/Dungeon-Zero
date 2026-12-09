@@ -52,7 +52,7 @@ public class Character {
         isPoisoned = true;
         poisonTurns = 3;
     }
-    public void processPoison(){
+    public void tick(){
         if(!isPoisoned) {return;}
         takeDamage(2);
         if(health <= 0){
