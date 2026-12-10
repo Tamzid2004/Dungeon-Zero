@@ -9,10 +9,6 @@ public class RoundManager {
     public boolean getIsOver() {return isOver;}
     public void playerAtk(){player.attack(enemy);}
     public void enemyAtk(){enemy.attack(player);}
-    public void endRound(){
-        player.tick();
-        enemy.tick();
-    }
     public void startRound(){
         if(isOver) {return;}
         playerAtk();
@@ -20,6 +16,14 @@ public class RoundManager {
         endRound();
         if(player.getHealth() <= 0 || enemy.getHealth() <= 0) {isOver = true;}
         if(isOver) {result();}
+    }
+    public void endRound(){
+        player.tick();
+        enemy.tick();
+        if(player.getHealth() <= 0 || enemy.getHealth() <= 0){
+            isOver = true;
+            result();
+        }
     }
     private void result(){
         if(player.getHealth() <= 0) {System.out.println("Defeat");}
